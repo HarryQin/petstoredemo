@@ -48,7 +48,7 @@ export class AuthService {
     }
   }
 
-  handleCredential(response: { credential: string }): void {
+  handleCredential(response: any): void {
     const parts = response.credential.split('.');
     const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
     const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=');
