@@ -1,6 +1,7 @@
-import { Component, OnInit, AfterViewInit, ElementRef, ViewChild } from '@angular/core';
+import { Component, OnInit, AfterViewInit, OnDestroy, ElementRef, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { Subject, takeUntil } from 'rxjs';
 import { AuthService } from '../auth.service';
 
 declare const google: any;
@@ -10,10 +11,11 @@ declare const google: any;
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss'],
 })
-export class LoginComponent implements OnInit, AfterViewInit {
+export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('googleBtn') googleBtn!: ElementRef;
 
   returnUrl = '/todolist';
+  private destroy$ = new Subject<void>();
 
   constructor(
     private authService: AuthService,
@@ -23,10 +25,16 @@ export class LoginComponent implements OnInit, AfterViewInit {
   ) {}
 
   ngOnInit(): void {
-    this.returnUrl = this.route.snapshot.queryParams['returnUrl'] ?? '/todolist';
-    this.authService.isLoggedIn$.subscribe(loggedIn => {
+    const raw = this.route.snapshot.queryParams['returnUrl'] ?? '/todolist';
+    this.returnUrl = raw.startsWith('/') && !raw.includes('://') ? raw : '/todolist';
+    this.authService.isLoggedIn$.pipe(takeUntil(this.destroy$)).subscribe(loggedIn => {
       if (loggedIn) this.router.navigate([this.returnUrl]);
     });
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   ngAfterViewInit(): void {

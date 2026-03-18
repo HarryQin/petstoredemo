@@ -54,6 +54,11 @@ export class AuthService {
     const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '=');
     const payload = JSON.parse(atob(padded));
 
+    if (!payload.exp || payload.exp <= Date.now() / 1000) {
+      console.warn('Google credential has expired or missing exp');
+      return;
+    }
+
     const user: AuthUser = {
       name: payload.name,
       email: payload.email,
