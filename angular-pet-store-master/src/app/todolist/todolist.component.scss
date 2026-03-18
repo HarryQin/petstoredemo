@@ -1,0 +1,35 @@
+.is-done {
+  text-decoration: line-through;
+}
+
+.card {
+  max-width: 300px;
+}
+
+label {
+  display: block;
+  font: 1rem 'Fira Sans', sans-serif;
+}
+
+input,
+label {
+  margin: .4rem;
+}
+
+.example-header-image {
+  background-image: url('https://material.angular.io/assets/img/examples/shiba1.jpg');
+  background-size: cover;
+}
+
+h3 {
+  margin: 0;
+}
+
+.mat-mdc-card {
+  background-color: #eee
+}
+
+.task-counter {
+  margin: 15px;
+  display: block;
+}
