@@ -15,6 +15,7 @@ describe('AdminLayoutComponent', () => {
   const mockAuth = { logout: jest.fn() };
 
   beforeEach(async () => {
+    mockAuth.logout.mockClear();
     await TestBed.configureTestingModule({
       declarations: [AdminLayoutComponent],
       imports: [
