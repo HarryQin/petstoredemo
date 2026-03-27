@@ -1,7 +1,6 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Subject, takeUntil } from 'rxjs';
 import { AdminAuthService } from '../admin-auth.service';
 
 @Component({
@@ -9,7 +8,7 @@ import { AdminAuthService } from '../admin-auth.service';
   templateUrl: './admin-login.component.html',
   styleUrls: ['./admin-login.component.scss'],
 })
-export class AdminLoginComponent implements OnInit, OnDestroy {
+export class AdminLoginComponent implements OnInit {
   form = this.fb.group({
     username: ['', Validators.required],
     password: ['', Validators.required],
@@ -17,7 +16,6 @@ export class AdminLoginComponent implements OnInit, OnDestroy {
 
   loginError = false;
   private returnUrl = '/admin/inventory';
-  private destroy$ = new Subject<void>();
 
   constructor(
     private fb: FormBuilder,
@@ -30,17 +28,13 @@ export class AdminLoginComponent implements OnInit, OnDestroy {
     const raw = this.route.snapshot.queryParams['returnUrl'] ?? '/admin/inventory';
     this.returnUrl = raw.startsWith('/') && !raw.includes('://') ? raw : '/admin/inventory';
 
-    this.authService.isAdminLoggedIn$.pipe(takeUntil(this.destroy$)).subscribe(loggedIn => {
-      if (loggedIn) this.router.navigate([this.returnUrl]);
-    });
-  }
-
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
+    if (this.authService.isAdminLoggedIn$.value) {
+      this.router.navigate([this.returnUrl]);
+    }
   }
 
   submit(): void {
+    this.loginError = false;
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;

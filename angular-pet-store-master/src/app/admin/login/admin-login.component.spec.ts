@@ -45,6 +45,8 @@ describe('AdminLoginComponent', () => {
     component.submit();
     fixture.detectChanges();
     expect(component.form.invalid).toBe(true);
+    expect(component.form.controls.username.touched).toBe(true);
+    expect(component.form.controls.password.touched).toBe(true);
   });
 
   it('shows invalid-credentials error on failed login', () => {
