@@ -60,8 +60,8 @@ export class AdminDataService {
   private _pets$ = new BehaviorSubject<Pet[]>(seedPets);
   readonly pets$: Observable<Pet[]> = this._pets$.asObservable();
 
-  readonly users: AdminUser[] = seedUsers;
-  readonly orders: Order[] = seedOrders;
+  readonly users: ReadonlyArray<AdminUser> = [...seedUsers];
+  readonly orders: ReadonlyArray<Order> = [...seedOrders];
 
   addPet(pet: Omit<Pet, 'id'>): void {
     const id = (typeof crypto !== 'undefined' && crypto.randomUUID)
