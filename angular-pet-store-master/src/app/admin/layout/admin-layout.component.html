@@ -1,0 +1,31 @@
+<mat-sidenav-container class="admin-container">
+  <mat-sidenav mode="side" opened>
+    <mat-toolbar color="primary">
+      <span>Pet Store Admin</span>
+    </mat-toolbar>
+    <mat-nav-list>
+      <a mat-list-item routerLink="/admin/inventory" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>pets</mat-icon>
+        Inventory
+      </a>
+      <a mat-list-item routerLink="/admin/users" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>people</mat-icon>
+        Users
+      </a>
+      <a mat-list-item routerLink="/admin/orders" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>receipt</mat-icon>
+        Orders
+      </a>
+    </mat-nav-list>
+    <div class="sign-out">
+      <button mat-stroked-button data-testid="sign-out-btn" (click)="authService.logout()">
+        Sign Out
+      </button>
+    </div>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
