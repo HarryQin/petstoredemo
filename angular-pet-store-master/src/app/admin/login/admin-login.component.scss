@@ -1,0 +1,10 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+}
+mat-card { width: 340px; }
+mat-form-field { display: block; margin: 12px 0; }
+.error-msg { color: #c00; margin: 8px 0; font-size: 14px; }
+button { width: 100%; }

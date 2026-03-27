@@ -10,6 +10,7 @@ const moduleNameMapper = {
 /** @type {import('ts-jest/dist/types').InitialOptionsTsJest} */
 module.exports = {
   moduleNameMapper,
+  setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
   moduleFileExtensions: ['ts', 'html', 'js', 'json', 'mjs'],
   transformIgnorePatterns: ['node_modules/(?!@angular|@ngrx|@swimlane)'],
 
