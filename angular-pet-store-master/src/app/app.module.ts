@@ -12,6 +12,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatMenuModule } from '@angular/material/menu';
 import { RoutingModule } from './routing/routing.module';
+import { AdminModule } from './admin/admin.module';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatIconModule } from '@angular/material/icon';
 import { DogsComponent } from './dogs/dogs.component';
@@ -38,6 +39,7 @@ import { LoginComponent } from './auth/login/login.component';
     NgxChartsModule,
     BrowserAnimationsModule,
     RoutingModule,
+    AdminModule,   // must come AFTER RoutingModule so forChild registers after forRoot
     MatIconModule,
     MatButtonModule,
     MatButtonToggleModule,

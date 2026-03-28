@@ -1,6 +1,7 @@
 import { Component } from "@angular/core";
-import { DataPoint, single } from "../data";
+import { map } from "rxjs";
 import { Color, LegendPosition, ScaleType } from "@swimlane/ngx-charts";
+import { AdminDataService } from "../admin/admin-data.service";
 
 @Component({
   selector: "app-inventory",
@@ -9,8 +10,6 @@ import { Color, LegendPosition, ScaleType } from "@swimlane/ngx-charts";
 })
 export class InventoryComponent {
   view: [number, number] = [700, 400];
-
-  // options
   gradient = true;
   showLegend = true;
   showLabels = true;
@@ -24,11 +23,11 @@ export class InventoryComponent {
     domain: ["#5AA454", "#A10A28", "#C7B42C", "#AAAAAA"],
   };
 
-  single: DataPoint | undefined;
+  chartData$ = this.adminDataService.pets$.pipe(
+    map(pets => pets.map(({ name, value }) => ({ name, value })))
+  );
 
-  constructor() {
-    Object.assign(this, { single });
-  }
+  constructor(private adminDataService: AdminDataService) {}
 
   onSelect(data: any): void {
     console.log("Item clicked", JSON.parse(JSON.stringify(data)));

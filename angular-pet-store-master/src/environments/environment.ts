@@ -5,6 +5,8 @@
 export const environment = {
   production: false,
   googleClientId: 'YOUR_CLIENT_ID',
+  adminUsername: 'admin',
+  adminPassword: 'admin123',
 };
 
 /*
