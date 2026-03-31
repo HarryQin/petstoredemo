@@ -1,0 +1,47 @@
+<mat-toolbar color="primary">
+  <div class="wrapper">
+    <ul class="navigation-items">
+      <li>
+        <a routerLink="/inventory">Inventory</a>
+      </li>
+      <li>
+        <a routerLink="/dogs">Dogs</a>
+      </li>
+      <li>
+        <a routerLink="/todolist">Todo List</a>
+      </li>
+    </ul>
+
+    <div class="auth-section">
+      <ng-container *ngIf="isLoggedIn$ | async; else signedOut">
+        <ng-container *ngIf="currentUser$ | async as user">
+          <img
+            *ngIf="user.picture"
+            [src]="user.picture"
+            [alt]="user.name"
+            class="avatar"
+            referrerpolicy="no-referrer"
+          />
+          <span data-testid="user-name" class="user-name">{{ user.name }}</span>
+        </ng-container>
+        <button
+          data-testid="sign-out-btn"
+          mat-button
+          (click)="authService.signOut()"
+        >
+          Sign out
+        </button>
+      </ng-container>
+
+      <ng-template #signedOut>
+        <a
+          data-testid="sign-in-link"
+          mat-button
+          routerLink="/login"
+        >
+          Sign in
+        </a>
+      </ng-template>
+    </div>
+  </div>
+</mat-toolbar>
